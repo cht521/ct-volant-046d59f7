@@ -1,0 +1,3342 @@
+{
+  "components": {
+    "schemas": {
+      "API": {
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Action": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "timeout_ms": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "CloudInit": {
+        "nullable": true,
+        "properties": {
+          "datasource": {
+            "type": "string"
+          },
+          "meta_data": {
+            "$ref": "#/components/schemas/CloudInitDoc"
+          },
+          "network_config": {
+            "$ref": "#/components/schemas/CloudInitDoc"
+          },
+          "seed_mode": {
+            "type": "string"
+          },
+          "user_data": {
+            "$ref": "#/components/schemas/CloudInitDoc"
+          }
+        },
+        "type": "object"
+      },
+      "CloudInitDoc": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Config": {
+        "nullable": true,
+        "properties": {
+          "api": {
+            "$ref": "#/components/schemas/API"
+          },
+          "cloud_init": {
+            "$ref": "#/components/schemas/CloudInit"
+          },
+          "devices": {
+            "$ref": "#/components/schemas/DeviceConfig"
+          },
+          "expose": {
+            "items": {
+              "$ref": "#/components/schemas/Expose"
+            },
+            "type": "array"
+          },
+          "initramfs": {
+            "$ref": "#/components/schemas/Initramfs"
+          },
+          "kernel_cmdline": {
+            "type": "string"
+          },
+          "kernel_override": {
+            "type": "string"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/Manifest"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkConfig"
+          },
+          "image": {
+            "type": "string"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/Resources"
+          },
+          "rootfs": {
+            "$ref": "#/components/schemas/RootFS"
+          },
+          "runtime": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DeviceConfig": {
+        "nullable": true,
+        "properties": {
+          "allowlist": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pci_passthrough": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Disk": {
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "readonly": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Error": {
+        "properties": {
+          "details": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Expose": {
+        "properties": {
+          "host_port": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "protocol": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "HealthCheck": {
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "timeout_ms": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Initramfs": {
+        "nullable": true,
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Manifest": {
+        "nullable": true,
+        "properties": {
+          "actions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "object"
+          },
+          "cloud_init": {
+            "$ref": "#/components/schemas/CloudInit"
+          },
+          "devices": {
+            "$ref": "#/components/schemas/DeviceConfig"
+          },
+          "disks": {
+            "items": {
+              "$ref": "#/components/schemas/Disk"
+            },
+            "type": "array"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "health_check": {
+            "$ref": "#/components/schemas/HealthCheck"
+          },
+          "image": {
+            "type": "string"
+          },
+          "image_digest": {
+            "type": "string"
+          },
+          "initramfs": {
+            "$ref": "#/components/schemas/Initramfs"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkConfig"
+          },
+          "openapi": {
+            "type": "string"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourceSpec"
+          },
+          "rootfs": {
+            "$ref": "#/components/schemas/RootFS"
+          },
+          "runtime": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "workload": {
+            "$ref": "#/components/schemas/Workload"
+          }
+        },
+        "type": "object"
+      },
+      "NetworkConfig": {
+        "nullable": true,
+        "properties": {
+          "auto_assign": {
+            "type": "boolean"
+          },
+          "gateway": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "subnet": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Overrides": {
+        "description": "Runtime overrides that take precedence over manifest.json defaults. All fields are optional. CLI flags: --cpu, --memory, --env, --port, --network-mode",
+        "properties": {
+          "cpu_cores": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Override CPU cores from manifest.json default"
+          },
+          "memory_mb": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Override memory MB from manifest.json default"
+          },
+          "env": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "description": "Environment variables (merged with manifest defaults, overrides take precedence)"
+          },
+          "expose_ports": {
+            "items": {
+              "$ref": "#/components/schemas/Expose"
+            },
+            "type": "array",
+            "description": "Port exposures (replaces manifest defaults if provided)"
+          },
+          "network_mode": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["vsock", "bridged", "dhcp"],
+            "description": "Override network mode from manifest.json default"
+          }
+        },
+        "type": "object"
+      },
+      "ResourceSpec": {
+        "properties": {
+          "cpu_cores": {
+            "type": "integer"
+          },
+          "memory_mb": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Resources": {
+        "properties": {
+          "cpu_cores": {
+            "type": "integer"
+          },
+          "memory_mb": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "RootFS": {
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Workload": {
+        "properties": {
+          "base_url": {
+            "type": "string"
+          },
+          "entrypoint": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "env": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "type": {
+            "type": "string"
+          },
+          "workdir": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DriftRoute": {
+        "properties": {
+          "host_port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Host port to expose"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": ["tcp", "udp"],
+            "description": "Protocol (tcp or udp)"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/DriftBackend"
+          }
+        },
+        "required": ["host_port", "protocol", "backend"],
+        "type": "object"
+      },
+      "DriftBackend": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["bridge", "vsock"],
+            "description": "Backend type (bridge for IP networking, vsock for virtio-vsock)"
+          },
+          "ip": {
+            "type": "string",
+            "description": "Backend IP address (required for bridge type)"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Backend port"
+          },
+          "cid": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Context ID (required for vsock type)"
+          }
+        },
+        "required": ["type", "port"],
+        "type": "object"
+      },
+      "DriftStats": {
+        "properties": {
+          "packets": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total packets processed"
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total bytes processed"
+          }
+        },
+        "type": "object"
+      },
+      "imageSummary": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "REST interface for the Volant microVM orchestration engine.",
+    "title": "Volant REST API",
+    "version": "v1"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/deployments": {
+      "get": {
+        "operationId": "listDeployments",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "properties": {
+                      "config": {
+                        "$ref": "#/components/schemas/Config"
+                      },
+                      "created_at": {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      "desired_replicas": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "ready_replicas": {
+                        "type": "integer"
+                      },
+                      "updated_at": {
+                        "format": "date-time",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Array of deployments"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "List deployments",
+        "tags": [
+          "deployment"
+        ]
+      },
+      "post": {
+        "operationId": "createDeployment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "config": {
+                    "$ref": "#/components/schemas/Config"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "replicas": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "config": {
+                      "$ref": "#/components/schemas/Config"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "desired_replicas": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "ready_replicas": {
+                      "type": "integer"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Deployment created"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Create deployment",
+        "tags": [
+          "deployment"
+        ]
+      }
+    },
+    "/api/v1/deployments/{name}": {
+      "delete": {
+        "operationId": "deleteDeployment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Delete deployment",
+        "tags": [
+          "deployment"
+        ]
+      },
+      "get": {
+        "operationId": "getDeployment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "config": {
+                      "$ref": "#/components/schemas/Config"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "desired_replicas": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "ready_replicas": {
+                      "type": "integer"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Deployment details"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get deployment",
+        "tags": [
+          "deployment"
+        ]
+      },
+      "patch": {
+        "operationId": "scaleDeployment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "replicas": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "config": {
+                      "$ref": "#/components/schemas/Config"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "desired_replicas": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "ready_replicas": {
+                      "type": "integer"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Deployment scaled"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Scale deployment",
+        "tags": [
+          "deployment"
+        ]
+      }
+    },
+    "/api/v1/events/vms": {
+      "get": {
+        "description": "Server-Sent Events (SSE) stream of VM lifecycle events",
+        "operationId": "streamVMEvents",
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "Event stream (text/event-stream)"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Stream VM lifecycle events",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/v1/images": {
+      "get": {
+        "operationId": "listImages",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "images": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "List of image names"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "List images",
+        "tags": [
+          "images"
+        ]
+      },
+      "post": {
+        "operationId": "installImage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "Image manifest (see image-manifest-v1.json schema)",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Image installed"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Install image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/v1/images/{image}": {
+      "delete": {
+        "operationId": "removeImage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Image removed"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Remove image",
+        "tags": [
+          "images"
+        ]
+      },
+      "get": {
+        "operationId": "getImage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Image manifest (see image-manifest-v1.json schema)",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Image manifest"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/v1/images/{image}/artifacts": {
+      "delete": {
+        "operationId": "deleteImageArtifacts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Delete artifacts for a specific version (optional)",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Delete image artifacts",
+        "tags": [
+          "images",
+          "artifacts"
+        ]
+      },
+      "get": {
+        "operationId": "listImageArtifacts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by version",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {},
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Artifacts list"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "List image artifacts",
+        "tags": [
+          "images",
+          "artifacts"
+        ]
+      },
+      "post": {
+        "operationId": "upsertImageArtifact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "artifact_name": {
+                    "type": "string"
+                  },
+                  "checksum": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "local_path": {
+                    "type": "string"
+                  },
+                  "size_bytes": {
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "source_url": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Create or update an image artifact",
+        "tags": [
+          "images",
+          "artifacts"
+        ]
+      }
+    },
+    "/api/v1/images/{image}/artifacts/{artifact}": {
+      "get": {
+        "operationId": "getImageArtifact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "artifact",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact version",
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Artifact"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get an image artifact by name and version",
+        "tags": [
+          "images",
+          "artifacts"
+        ]
+      }
+    },
+    "/api/v1/images/{image}/enabled": {
+      "post": {
+        "operationId": "setImageEnabled",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Status updated"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Set image enabled status",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/v1/mcp": {
+      "post": {
+        "operationId": "postMCPCommand",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "command": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "additionalProperties": {},
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "result": {}
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "MCP response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Model Context Protocol endpoint",
+        "tags": [
+          "mcp"
+        ]
+      }
+    },
+    "/api/v1/system/info": {
+      "get": {
+        "operationId": "getSystemInfo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "System information"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get system information",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/system/status": {
+      "get": {
+        "operationId": "getSystemStatus",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_percent": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "mem_percent": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "vm_count": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Current VM count and resource usage"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "System status summary",
+        "tags": [
+          "status"
+        ]
+      }
+    },
+    "/api/v1/system/summary": {
+      "get": {
+        "operationId": "getSystemSummary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "by_runtime": {
+                      "additionalProperties": {
+                        "type": "integer"
+                      },
+                      "type": "object"
+                    },
+                    "by_status": {
+                      "additionalProperties": {
+                        "type": "integer"
+                      },
+                      "type": "object"
+                    },
+                    "enabled_images": {
+                      "type": "integer"
+                    },
+                    "images": {
+                      "items": {
+                        "$ref": "#/components/schemas/imageSummary"
+                      },
+                      "type": "array"
+                    },
+                    "total_images": {
+                      "type": "integer"
+                    },
+                    "total_vms": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Counts and image info"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "System summary for dashboards",
+        "tags": [
+          "status"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/bind": {
+      "post": {
+        "description": "Bind PCI devices to the vfio-pci driver for passthrough",
+        "operationId": "bindVFIODevices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "pci_addresses": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bound_devices": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bind result"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Bind devices to vfio-pci",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/group-paths": {
+      "post": {
+        "description": "Get /dev/vfio/GROUP_NUMBER paths for specified PCI devices",
+        "operationId": "getVFIOGroupPaths",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "pci_addresses": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "group_paths": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VFIO group paths"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get VFIO group paths",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/info": {
+      "post": {
+        "description": "Retrieve detailed information about a specific PCI device including vendor, device ID, driver, IOMMU group, and NUMA node",
+        "operationId": "getVFIODeviceInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "pci_address": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "address": {
+                      "type": "string"
+                    },
+                    "device": {
+                      "type": "string"
+                    },
+                    "driver": {
+                      "type": "string"
+                    },
+                    "iommu_group": {
+                      "type": "string"
+                    },
+                    "numa_node": {
+                      "type": "string"
+                    },
+                    "vendor": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Device information"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get VFIO device information",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/iommu-groups": {
+      "post": {
+        "description": "Get IOMMU group information for specified PCI devices",
+        "operationId": "checkVFIOIOMMUGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "allowlist": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "pci_addresses": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "properties": {
+                      "devices": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "IOMMU group information"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Check IOMMU groups",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/unbind": {
+      "post": {
+        "description": "Unbind PCI devices from the vfio-pci driver and restore original driver",
+        "operationId": "unbindVFIODevices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "pci_addresses": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "unbound_devices": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Unbind result"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Unbind devices from vfio-pci",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vfio/devices/validate": {
+      "post": {
+        "description": "Validate PCI addresses and check against optional allowlist patterns",
+        "operationId": "validateVFIODevices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "allowlist": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "pci_addresses": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "errors": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "valid": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Validation result"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Validate VFIO devices",
+        "tags": [
+          "vfio"
+        ]
+      }
+    },
+    "/api/v1/vms": {
+      "get": {
+        "operationId": "listVMs",
+        "parameters": [
+          {
+            "description": "Filter by status (repeatable or comma-separated)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by runtime",
+            "in": "query",
+            "name": "runtime",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by image name",
+            "in": "query",
+            "name": "image",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Free text search (name, ip, runtime)",
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Max items to return",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Items to skip (for pagination)",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort field (name,status,runtime,created_at,updated_at)",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order (asc,desc)",
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "properties": {
+                      "cpu_cores": {
+                        "type": "integer"
+                      },
+                      "created_at": {
+                        "format": "date-time",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "ip_address": {
+                        "type": "string"
+                      },
+                      "kernel_cmdline": {
+                        "type": "string"
+                      },
+                      "mac_address": {
+                        "type": "string"
+                      },
+                      "memory_mb": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "pid": {
+                        "format": "int64",
+                        "nullable": true,
+                        "type": "integer"
+                      },
+                      "runtime": {
+                        "type": "string"
+                      },
+                      "serial_socket": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "updated_at": {
+                        "format": "date-time",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Array of VMs",
+            "headers": {
+              "X-Total-Count": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "List VMs",
+        "tags": [
+          "vm"
+        ]
+      },
+      "post": {
+        "operationId": "createVM",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "api_host": {
+                    "type": "string"
+                  },
+                  "api_port": {
+                    "type": "string"
+                  },
+                  "config": {
+                    "$ref": "#/components/schemas/Config"
+                  },
+                  "kernel_cmdline": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "overrides": {
+                    "$ref": "#/components/schemas/Overrides"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "runtime": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ip_address": {
+                      "type": "string"
+                    },
+                    "kernel_cmdline": {
+                      "type": "string"
+                    },
+                    "mac_address": {
+                      "type": "string"
+                    },
+                    "memory_mb": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "format": "int64",
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "serial_socket": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Create VM",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}": {
+      "delete": {
+        "operationId": "destroyVM",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Destroy VM",
+        "tags": [
+          "vm"
+        ]
+      },
+      "get": {
+        "operationId": "getVMByName",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ip_address": {
+                      "type": "string"
+                    },
+                    "kernel_cmdline": {
+                      "type": "string"
+                    },
+                    "mac_address": {
+                      "type": "string"
+                    },
+                    "memory_mb": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "format": "int64",
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "serial_socket": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch VM by name",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/config": {
+      "get": {
+        "operationId": "getVMConfig",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM configuration"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get VM configuration",
+        "tags": [
+          "vm",
+          "config"
+        ]
+      },
+      "patch": {
+        "operationId": "updateVMConfig",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Configuration updated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Update VM configuration",
+        "tags": [
+          "vm",
+          "config"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/config/history": {
+      "get": {
+        "operationId": "getVMConfigHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Configuration history"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get VM configuration history",
+        "tags": [
+          "vm",
+          "config"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/openapi": {
+      "get": {
+        "operationId": "getVMOpenAPI",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OpenAPI specification"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get VM image OpenAPI spec",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/restart": {
+      "post": {
+        "operationId": "restartVM",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ip_address": {
+                      "type": "string"
+                    },
+                    "kernel_cmdline": {
+                      "type": "string"
+                    },
+                    "mac_address": {
+                      "type": "string"
+                    },
+                    "memory_mb": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "format": "int64",
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "serial_socket": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM restarted"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Restart a VM",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/start": {
+      "post": {
+        "operationId": "startVM",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ip_address": {
+                      "type": "string"
+                    },
+                    "kernel_cmdline": {
+                      "type": "string"
+                    },
+                    "mac_address": {
+                      "type": "string"
+                    },
+                    "memory_mb": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "format": "int64",
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "serial_socket": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM started"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Start a stopped VM",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/api/v1/vms/{name}/stop": {
+      "post": {
+        "operationId": "stopVM",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "ip_address": {
+                      "type": "string"
+                    },
+                    "kernel_cmdline": {
+                      "type": "string"
+                    },
+                    "mac_address": {
+                      "type": "string"
+                    },
+                    "memory_mb": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "format": "int64",
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "serial_socket": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "VM stopped"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Stop a running VM",
+        "tags": [
+          "vm"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Service is healthy"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Health check",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/ws/v1/vms/{name}/console": {
+      "get": {
+        "description": "Upgrades to a WebSocket connection streaming the VM serial console",
+        "operationId": "vmConsoleWebSocket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols (WebSocket)"
+          },
+          "200": {
+            "description": "OK (non-upgrade)"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "WebSocket console for VM",
+        "tags": [
+          "vm",
+          "console"
+        ]
+      }
+    },
+    "/drift/healthz": {
+      "get": {
+        "operationId": "getDriftHealth",
+        "responses": {
+          "200": {
+            "description": "Drift service is healthy"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Drift health check",
+        "tags": [
+          "drift",
+          "health"
+        ]
+      }
+    },
+    "/drift/metrics": {
+      "get": {
+        "operationId": "getDriftMetrics",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriftStats"
+                }
+              }
+            },
+            "description": "Dataplane statistics"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service unavailable"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Get dataplane metrics",
+        "tags": [
+          "drift",
+          "metrics"
+        ]
+      }
+    },
+    "/drift/routes": {
+      "get": {
+        "operationId": "listDriftRoutes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DriftRoute"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "List of routes"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "List all L4 load balancer routes",
+        "tags": [
+          "drift",
+          "networking"
+        ]
+      },
+      "post": {
+        "operationId": "upsertDriftRoute",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriftRoute"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriftRoute"
+                }
+              }
+            },
+            "description": "Route created/updated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service unavailable"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Create or update a route",
+        "tags": [
+          "drift",
+          "networking"
+        ]
+      }
+    },
+    "/drift/routes/{protocol}/{port}": {
+      "delete": {
+        "operationId": "deleteDriftRoute",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "protocol",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["tcp", "udp"]
+            },
+            "description": "Protocol (tcp or udp)"
+          },
+          {
+            "in": "path",
+            "name": "port",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Host port"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Route deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Route not found"
+          },
+          "default": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a route",
+        "tags": [
+          "drift",
+          "networking"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://docs.volantvm.com"
+    }
+  ]
+}
